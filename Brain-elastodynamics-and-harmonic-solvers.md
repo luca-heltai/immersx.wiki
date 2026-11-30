@@ -10,6 +10,8 @@ On the historical one-material brain test, four steps took 37.8 s with Newmark, 
 
 The corrected named seven-region synthetic fixture has IDs 1–7 and five viscoelastic material sets. It passed the same step sizes in 5–6 iterations per step. Earlier unnamed Gmsh fixtures imported every cell as ID 0, invalidating their timings as a material test. The synthetic result does not establish a speedup on the original brain problem. [Moving-boundary audit][i293]
 
+Two historical brain input files isolate distinct tensor-coupling refinement failures: an exterior wave with zero inclusion forcing, and an inclusion-driven sinusoid with no exterior wave. Increasing the maximum refinement level from 0 to 1 triggered displacement growth in both reported setups. The attachments preserve the two forcing controls. [Refinement reproducers][i203]
+
 ## Harmonic reinforcement at 50 Hz
 
 The Release comparison used FGMRES with outer absolute tolerance 1e−7. The composed preconditioner applies two inverses of P0 = K + ω²M + ωD around the transpose harmonic action, using CG/AMG inner solves. Reported memory is peak aggregate rank RSS. [Full comparison and settings][c338-6667808717]
@@ -29,9 +31,11 @@ An earlier 32-rank Release profile built the system in 25.36 s, including 24.15 
 
 An earlier strict-support case failed point location because some vessel nodes lay outside the background skull. The downloadable input records the original case. Check vessel placement and the quadrature measure actually retained before interpreting a timing or solver comparison. [Point-location report][i305]
 
+A separate legacy elasticity comparison on the brain mesh with vessels reported an increase of approximately 200 MB per rank after dynamic sparsity pattern changes. A later commit reused the stiffness sparsity graph and limited AMG allocation. The original memory measurement was not repeated. [Legacy elasticity memory baseline][i170]
+
 ## Source issues
 
-[293](https://github.com/luca-heltai/immersx/issues/293) · [305](https://github.com/luca-heltai/immersx/issues/305) · [306](https://github.com/luca-heltai/immersx/issues/306) · [337](https://github.com/luca-heltai/immersx/issues/337) · [338](https://github.com/luca-heltai/immersx/issues/338) · [360](https://github.com/luca-heltai/immersx/issues/360)
+[170](https://github.com/luca-heltai/immersx/issues/170) · [203](https://github.com/luca-heltai/immersx/issues/203) · [293](https://github.com/luca-heltai/immersx/issues/293) · [305](https://github.com/luca-heltai/immersx/issues/305) · [306](https://github.com/luca-heltai/immersx/issues/306) · [337](https://github.com/luca-heltai/immersx/issues/337) · [338](https://github.com/luca-heltai/immersx/issues/338) · [360](https://github.com/luca-heltai/immersx/issues/360)
 
 [i360]: https://github.com/luca-heltai/immersx/issues/360
 [c360-7259582486]: https://github.com/luca-heltai/immersx/issues/360#issuecomment-7259582486
@@ -40,8 +44,10 @@ An earlier strict-support case failed point location because some vessel nodes l
 [c293-6476336508]: https://github.com/luca-heltai/immersx/issues/293#issuecomment-6476336508
 [c293-6480843485]: https://github.com/luca-heltai/immersx/issues/293#issuecomment-6480843485
 [i293]: https://github.com/luca-heltai/immersx/issues/293
+[i203]: https://github.com/luca-heltai/immersx/issues/203
 [c338-6667808717]: https://github.com/luca-heltai/immersx/issues/338#issuecomment-6667808717
 [i338]: https://github.com/luca-heltai/immersx/issues/338
 [i337]: https://github.com/luca-heltai/immersx/issues/337
 [i306]: https://github.com/luca-heltai/immersx/issues/306
 [i305]: https://github.com/luca-heltai/immersx/issues/305
+[i170]: https://github.com/luca-heltai/immersx/issues/170

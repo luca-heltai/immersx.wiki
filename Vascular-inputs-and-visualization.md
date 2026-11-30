@@ -14,14 +14,17 @@ For shortened time windows the IDA ramp requires Initial time + Hold duration < 
 
 ## Checking effective configuration
 
+A VTK import reproducer uses two point scalars, path_distance and radius. The historical reader loaded only the first scalar, so swapping their order changed which field reached elasticity. When checking legacy VTK imports, verify that both fields survive in both orders. The matching reader option is ReadAllScalarsOn() before Update(). [Two-field reproducer][i171]
+
 The historical parameter audit documents a round-trip regression pattern worth preserving. When two registered names share one destination, dumping both defaults and reading the generated file can silently restore the second default. Test the effective configuration and emitted statistics as well as parser success. The audit includes a historical IDA example in which the adapter ran with maximum BDF order 1 while the native statistics printed 5. Consult its revision for the original parameter names. [Parameter round-trip audit][i371]
 
 ## Source issues
 
-[371](https://github.com/luca-heltai/immersx/issues/371) · [377](https://github.com/luca-heltai/immersx/issues/377) · [422](https://github.com/luca-heltai/immersx/issues/422)
+[171](https://github.com/luca-heltai/immersx/issues/171) · [371](https://github.com/luca-heltai/immersx/issues/371) · [377](https://github.com/luca-heltai/immersx/issues/377) · [422](https://github.com/luca-heltai/immersx/issues/422)
 
 [i377]: https://github.com/luca-heltai/immersx/issues/377
 [c377-6876450416]: https://github.com/luca-heltai/immersx/issues/377#issuecomment-6876450416
 [i422]: https://github.com/luca-heltai/immersx/issues/422
 [c422-6875324992]: https://github.com/luca-heltai/immersx/issues/422#issuecomment-6875324992
+[i171]: https://github.com/luca-heltai/immersx/issues/171
 [i371]: https://github.com/luca-heltai/immersx/issues/371
